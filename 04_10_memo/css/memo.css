@@ -1,0 +1,923 @@
+@charset "utf-8";
+
+/* ==================================================
+   1. ROOT & BASE
+================================================== */
+
+:root {
+  --apple-blue: #007aff;
+  --apple-blue-dark: #0066d6;
+
+  --text-primary: #26374a;
+  --text-secondary: #718096;
+
+  --glass-white: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.78);
+
+  --shadow-soft: 0 8px 30px rgba(40, 70, 110, 0.1);
+
+  --radius-card: 20px;
+  --radius-input: 13px;
+  --radius-button: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 3.5% 45px;
+
+  color: var(--text-primary);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+
+  font-size: 1.5rem;
+  line-height: 1.6;
+
+  background: linear-gradient(
+      135deg,
+      rgba(232, 242, 255, 0.45),
+      rgba(255, 255, 255, 0.18)
+    ),
+    url("../img/background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ==================================================
+   2. BACK BUTTON
+================================================== */
+
+.back {
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+#btn99 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  font-size: 1.4rem;
+  font-weight: 650;
+
+  background: rgba(50, 75, 110, 0.62);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.12);
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+#btn99:hover {
+  background: rgba(30, 65, 110, 0.82);
+  transform: translateY(-2px);
+}
+
+#btn99:active {
+  transform: scale(0.96);
+}
+
+/* ==================================================
+   3. HEADER
+================================================== */
+
+header {
+  margin: 15px 0 32px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  text-shadow: 0 2px 12px rgba(30, 60, 100, 0.22);
+}
+
+h2 {
+  margin: 8px 0 0;
+
+  color: rgba(255, 255, 255, 0.95);
+
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+
+  text-shadow: 0 2px 8px rgba(30, 60, 100, 0.2);
+}
+
+/* ==================================================
+   4. MAIN
+================================================== */
+
+main {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ==================================================
+   5. INPUT CARD - LIQUID GLASS
+================================================== */
+
+.input-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 480px;
+
+  padding: 16px 19px;
+  margin-bottom: 22px;
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+
+  background: rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+  box-shadow: 0 8px 32px rgba(35, 65, 100, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.input-card:hover {
+  background: rgba(255, 255, 255, 0.42);
+
+  box-shadow: 0 12px 35px rgba(35, 65, 100, 0.13),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ==================================================
+   6. INPUT FIELDS
+================================================== */
+
+.field01,
+.field02 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  margin-bottom: 13px;
+}
+
+/* Label */
+
+label {
+  position: static;
+  margin-bottom: 6px;
+
+  color: #ffffff;
+
+  font-size: 1.45rem;
+  font-weight: 750;
+
+  text-shadow: 0 1px 5px rgba(30, 50, 80, 0.28);
+}
+
+label::after {
+  display: inline-block;
+
+  margin-left: 9px;
+  padding: 1px 7px;
+
+  border-radius: 5px;
+
+  color: #ffffff;
+  background: #f16d85;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  content: "必須";
+}
+
+/* Textarea Common */
+
+textarea {
+  position: static;
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 11px 14px;
+
+  border: 1px solid rgba(210, 225, 240, 0.85);
+  border-radius: var(--radius-input);
+
+  outline: none;
+  resize: vertical;
+
+  color: #334155;
+  background: rgba(255, 255, 255, 0.88);
+
+  font-family: inherit;
+  font-size: 1.4rem;
+  line-height: 1.6;
+
+  box-shadow: 0 2px 8px rgba(40, 70, 110, 0.04);
+
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Key */
+
+#textKey {
+  height: 42px;
+  min-height: 42px;
+
+  resize: none;
+  overflow: hidden;
+}
+
+/* Memo */
+
+#textMemo {
+  height: 115px;
+  min-height: 90px;
+}
+
+/* Focus */
+
+textarea:focus {
+  border-color: rgba(0, 122, 255, 0.65);
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12),
+    0 4px 12px rgba(0, 122, 255, 0.07);
+}
+
+textarea::placeholder {
+  color: #a0adbb;
+}
+
+/* ==================================================
+   7. BUTTON AREA
+================================================== */
+
+.btn-area {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+/* Common Button */
+
+.btn {
+  min-width: 64px;
+
+  padding: 10px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-button);
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(40, 70, 110, 0.12);
+
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(40, 70, 110, 0.16);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Save - Apple Blue */
+
+#save {
+  background: linear-gradient(135deg, #168bff, #0066dc);
+}
+
+/* Select - Lavender */
+
+#select {
+  background: linear-gradient(135deg, #9285f5, #7163dc);
+}
+
+/* Delete - Coral */
+
+#del {
+  background: linear-gradient(135deg, #ff9a89, #ef6c73);
+}
+
+/* Delete All - Rose */
+
+#allClear {
+  background: linear-gradient(135deg, #ef829e, #d94e78);
+}
+
+/* ==================================================
+   8. DATA TABLE - LIQUID GLASS
+================================================== */
+
+/* Table Card */
+
+.table-card {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 30px rgba(30, 50, 80, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Table */
+
+table {
+  table-layout: fixed;
+
+  width: 100%;
+  margin: 0;
+
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Table Header */
+
+table th {
+  padding: 14px 8px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    rgba(55, 91, 130, 0.88),
+    rgba(75, 119, 160, 0.82)
+  );
+
+  font-size: 1.4rem;
+  font-weight: 750;
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+table th:last-child {
+  border-right: none;
+}
+
+/* Table Cells */
+
+table td {
+  padding: 12px 8px;
+
+  color: #344b63;
+
+  background: rgba(235, 246, 255, 0.38);
+
+  font-size: 1.4rem;
+  font-weight: 550;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+table td:last-child {
+  border-right: none;
+}
+
+/* Glass Row */
+
+table tbody tr {
+  transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+
+table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.62);
+  color: #1d4d7a;
+}
+
+/* Last Row */
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Column Width */
+
+.width10 {
+  width: 10%;
+}
+
+.width25 {
+  width: 25%;
+}
+
+.width55 {
+  width: 55%;
+}
+
+/* Checkbox */
+
+input[name="chkbox1"] {
+  width: 17px;
+  height: 17px;
+
+  accent-color: #007aff;
+
+  cursor: pointer;
+}
+
+/* Trash Icon */
+
+.trash {
+  width: 22px;
+  height: 22px;
+
+  object-fit: contain;
+  vertical-align: middle;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.trash:hover {
+  transform: scale(1.16);
+}
+
+/* ==================================================
+   9. ACTION BUTTONS
+================================================== */
+
+.action-area {
+  margin-top: 14px;
+}
+
+/* ==================================================
+   10. SWEETALERT2 - iOS LIQUID GLASS
+   Apply to ALL Popups
+================================================== */
+
+/* Background Overlay */
+
+.swal2-container.swal2-backdrop-show {
+  background: rgba(35, 55, 80, 0.28) !important;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Popup Container */
+
+.swal2-popup {
+  position: relative;
+
+  width: 340px !important;
+  max-width: calc(100% - 30px) !important;
+
+  padding: 20px 20px !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 28px !important;
+
+  background: linear-gradient(
+    145deg,
+    rgba(245, 251, 255, 0.88),
+    rgba(211, 233, 252, 0.78),
+    rgba(235, 246, 255, 0.86)
+  ) !important;
+
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+
+  box-shadow: 0 15px 45px rgba(35, 75, 120, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(100, 160, 220, 0.12) !important;
+
+  overflow: hidden;
+}
+
+/* Glass Reflection */
+
+.swal2-popup::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 45%;
+
+  border-radius: 28px 28px 50% 50%;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0)
+  );
+
+  pointer-events: none;
+}
+
+/* Popup Title */
+
+.swal2-title {
+  position: relative;
+  z-index: 1;
+
+  margin: 5px 0 8px !important;
+
+  color: #315578 !important;
+
+  font-size: 1.9rem !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 0.03em;
+}
+
+/* Popup Content */
+
+.swal2-content,
+.swal2-html-container {
+  position: relative;
+  z-index: 1;
+
+  padding: 0 3px !important;
+
+  color: #526f89 !important;
+
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
+
+  line-height: 1.75 !important;
+
+  overflow-wrap: anywhere;
+}
+
+/* Popup List */
+
+.swal2-content ul,
+.swal2-html-container ul {
+  padding-left: 22px;
+
+  color: #526f89;
+
+  text-align: left;
+}
+
+/* Popup Icon */
+
+.swal2-icon {
+  position: relative;
+  z-index: 1;
+
+  margin: 5px auto 12px !important;
+
+  transform: scale(0.82);
+}
+
+/* Popup Actions */
+
+.swal2-actions {
+  position: relative;
+  z-index: 2;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px !important;
+
+  margin: 15px auto 3px !important;
+}
+
+/* Confirm Button - Apple Blue */
+
+.swal2-confirm {
+  min-width: 85px !important;
+
+  padding: 9px 23px !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 25px !important;
+
+  color: #ffffff !important;
+
+  background: linear-gradient(135deg, #55b8ff, #1683ed) !important;
+
+  font-family: inherit !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+
+  transition: all 0.25s ease !important;
+}
+
+.swal2-confirm:hover {
+  background: linear-gradient(135deg, #329fff, #0066d6) !important;
+
+  transform: translateY(-2px);
+}
+
+.swal2-confirm:active {
+  transform: scale(0.95);
+}
+
+/* Cancel Button - Lavender */
+
+.swal2-cancel {
+  min-width: 85px !important;
+
+  padding: 9px 23px !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 25px !important;
+
+  color: #655c9b !important;
+
+  background: linear-gradient(
+    135deg,
+    rgba(235, 230, 255, 0.95),
+    rgba(210, 205, 250, 0.85)
+  ) !important;
+
+  font-family: inherit !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+
+  box-shadow: 0 4px 12px rgba(120, 105, 190, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+
+  transition: all 0.25s ease !important;
+}
+
+.swal2-cancel:hover {
+  background: linear-gradient(135deg, #e4dcff, #c9c0f5) !important;
+
+  transform: translateY(-2px);
+}
+
+.swal2-cancel:active {
+  transform: scale(0.95);
+}
+
+/* Popup Close Button */
+
+.swal2-close {
+  color: #7896b0 !important;
+
+  transition: all 0.2s ease;
+}
+
+.swal2-close:hover {
+  color: #287ee8 !important;
+  transform: rotate(90deg);
+}
+
+/* Popup Animation */
+
+.swal2-show {
+  animation: memoGlassIn 0.3s ease-out !important;
+}
+
+.swal2-hide {
+  animation: memoGlassOut 0.2s ease-in !important;
+}
+
+@keyframes memoGlassIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes memoGlassOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* ==================================================
+   11. RESPONSIVE - TABLET
+================================================== */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 15px;
+    background-attachment: scroll;
+  }
+
+  header {
+    margin: 22px 0 28px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .input-card {
+    max-width: 100%;
+    padding: 17px;
+  }
+
+  .table-card {
+    border-radius: 13px;
+  }
+
+  table th,
+  table td {
+    padding: 10px 5px;
+    font-size: 1.25rem;
+  }
+
+  .width10 {
+    width: 13%;
+  }
+
+  .width25 {
+    width: 25%;
+  }
+
+  .width55 {
+    width: 49%;
+  }
+
+  .trash {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ==================================================
+   12. RESPONSIVE - MOBILE
+================================================== */
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    margin: 20px 0 24px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .input-card {
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .field01,
+  .field02 {
+    margin-bottom: 12px;
+  }
+
+  #textKey {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  #textMemo {
+    height: 110px;
+    min-height: 90px;
+  }
+
+  .btn {
+    padding: 9px 13px;
+    font-size: 1.25rem;
+  }
+
+  .action-area {
+    gap: 7px;
+  }
+
+  table th,
+  table td {
+    padding: 9px 4px;
+    font-size: 1.1rem;
+  }
+
+  .swal2-popup {
+    width: 320px !important;
+
+    padding: 18px 16px !important;
+
+    border-radius: 25px !important;
+  }
+
+  .swal2-title {
+    font-size: 1.8rem !important;
+  }
+
+  .swal2-content,
+  .swal2-html-container {
+    font-size: 1.25rem !important;
+  }
+
+  .swal2-confirm,
+  .swal2-cancel {
+    min-width: 78px !important;
+
+    padding: 8px 19px !important;
+
+    font-size: 1.25rem !important;
+  }
+}
+
+/* ==================================================
+   13. ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
